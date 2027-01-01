@@ -5,15 +5,13 @@ export interface TitledText {
   body: string;
 }
 
-/** 献立の章 (壱〜四)。number は章番号 (壱弐参四)、label は仏語の小ラベル (MARMITE など) */
-export interface Chapter extends TitledText {
-  number: string;
+/** お店の案内の 1 行 (項目名と内容) */
+export interface Fact {
   label: string;
-  /** 写真の注記 (仮写真など)。正式な写真が入ったら削除する */
-  note?: string;
+  value: string;
 }
 
-/** 章の並び = ページの上から下。Chapters.astro はこの順に描く。キーはセクションの id (#concept など) */
+/** 章の並び = ページの上から下。index.astro はこの順に描く。キーはセクションの id (#concept など) */
 export const CHAPTER_KEYS = ['concept', 'sake', 'obanzai', 'riz'] as const;
 export type ChapterKey = (typeof CHAPTER_KEYS)[number];
 
@@ -30,30 +28,31 @@ export interface Copy {
   common: {
     skipToContent: string;
     navLabel: string;
-    /** 外部リンクの aria-label に添える注記 (「外部サイト・新しいタブで開きます」) */
+    /** 外部リンクに、読み上げだけで添える注記 (「外部サイト・新しいタブで開きます」) */
     externalLinkNote: string;
   };
   header: {
-    kana: string;
-    /** メニュー開閉ボタンのアクセシブルネーム (見た目は 2 本線のグリフだけ) */
-    menuLabel: string;
-    /** メニューのリンク文言。並びは MENU_LINKS。外部リンクなので ↗ を添えて新しいタブで開く */
+    /** スマホのメニューを開く、閉じる文字 */
+    menuOpen: string;
+    menuClose: string;
+    /** リンクの文言。並びは MENU_LINKS。フッターにも使う。外部リンクなので新しいタブで開く */
     menu: Record<MenuLink, string>;
   };
   hero: {
     title: string;
     tagline: string;
   };
-  chapters: Record<ChapterKey, Chapter>;
+  chapters: Record<ChapterKey, TitledText>;
   boutique: TitledText & {
-    ctaAriaLabel: string;
+    cta: string;
   };
   access: {
-    /** セクションラベル (ACCÈS)。È を字形サブセットに入れるため ja.ts に置く */
-    label: string;
-    address: string;
-    hoursMain: string;
-    hoursClosed: string;
+    title: string;
+    nameLabel: string;
+    phoneLabel: string;
+    address: Fact;
+    hours: Fact;
+    closed: Fact;
     mapTitle: string;
   };
 }

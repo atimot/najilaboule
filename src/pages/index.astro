@@ -1,25 +1,28 @@
 ---
 import { getImage } from 'astro:assets';
-import Base from '@/layouts/Base.astro';
+import { images } from '@/assets/images';
+import Access from '@/components/Access.astro';
+import Chapter from '@/components/Chapter.astro';
+import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import Hero from '@/components/Hero.astro';
-import Chapters from '@/components/Chapters.astro';
-import Boutique from '@/components/Boutique.astro';
-import Access from '@/components/Access.astro';
-import Footer from '@/components/Footer.astro';
-import { images } from '@/assets/images';
+import Shop from '@/components/Shop.astro';
+import { CHAPTER_KEYS } from '@/i18n';
+import Base from '@/layouts/Base.astro';
+import { HERO_SIZES, photoWidths } from '@/lib/photo';
 
 // Hero の <Picture> と同じ設定で AVIF の srcset を得て、<head> で preload する
-const heroAvif = await getImage({ src: images.hero.src, format: 'avif', widths: [800, 1600, 2400] });
-const heroPreload = { srcSet: heroAvif.srcSet.attribute, sizes: '100vw', type: 'image/avif' };
+const heroAvif = await getImage({ src: images.hero.src, format: 'avif', widths: photoWidths(images.hero.src) });
+const heroPreload = { srcSet: heroAvif.srcSet.attribute, sizes: HERO_SIZES, type: 'image/avif' };
 ---
 
 <Base lang="ja" preload={heroPreload}>
   <Header />
   <main id="main" tabindex="-1">
     <Hero />
-    <Chapters />
-    <Boutique />
+    {/* 壱・参は大きな写真が左、弐・四は右。参だけ石の色の地にする */}
+    {CHAPTER_KEYS.map((id, i) => <Chapter id={id} flip={i % 2 === 1} class={id === 'concept' ? 'first' : id === 'obanzai' ? 'stone' : undefined} />)}
+    <Shop />
     <Access />
   </main>
   <Footer />

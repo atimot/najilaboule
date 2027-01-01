@@ -22,12 +22,12 @@ export interface DecorativeImage {
   readonly src: ImageMetadata;
 }
 
-/** 章の写真。1 枚以上。2 枚以上なら Chapter.astro がスライドショーで順に見せる (上限は Chapter.astro の MAX_SLIDES = 5) */
-export type ChapterPhotos = readonly [SiteImage, ...SiteImage[]];
+/** 章の写真。大きな写真 (4:5) と、小さな写真 (3:2) の 2 枚 */
+export type ChapterPhotos = readonly [SiteImage, SiteImage];
 
 // 元データは tmp/najila_top/ (git 未追跡)。hero / access は原寸を長辺 2400px (srcset の最大幅) に縮小、
 // 章の写真は長辺 2000px の JPEG (handoff 同梱のものはそのまま、追加分は sharp で EXIF の向きを焼き込んで縮小)。
-// 章に写真を足すときは: images/chapters/ に置く → 上で import → alts.ts に alt を足す → 配列に要素を足す
+// 写真を替えるときは images/chapters/ の同じ名前のファイルを置き換え、alts.ts の alt と、切り取る位置 (Chapter.astro) を直す
 export const images = {
   /** najila_top2 — 炎の写真。全画面 cover */
   hero: { src: hero },
@@ -42,7 +42,7 @@ export const images = {
       { src: sake, alt: imageAlts.sake },
       { src: sake2, alt: imageAlts.sake2 },
     ],
-    /** syunsai — 木枠の箱に並ぶ小鉢 (縦位置 1500×2000。4:3 の枠では上下が切れる) → syunsai2 — ローストビーフや旬菜の小鉢 (いずれも長辺 2000px に縮小) */
+    /** syunsai — 木枠の箱に並ぶ小鉢 (縦位置 1500×2000) → syunsai2 — ローストビーフや旬菜の小鉢 (いずれも長辺 2000px に縮小) */
     obanzai: [
       { src: obanzai, alt: imageAlts.obanzai },
       { src: obanzai2, alt: imageAlts.obanzai2 },
@@ -53,7 +53,7 @@ export const images = {
       { src: riz2, alt: imageAlts.riz2 },
     ],
   },
-  /** najila_map1 — ACCÈS の背景 */
+  /** najila_map1 — 以前の ACCÈS の背景。今は使っていない */
   access: { src: accessBg },
 } as const satisfies {
   hero: DecorativeImage;

@@ -5,10 +5,14 @@ export const SITE = {
   kana: 'ナジラブール',
   phone: '03-6274-6608',
   phoneHref: 'tel:03-6274-6608',
-  /** 公式オンラインショップ (Shopify、外部サイト・日本語のみ)。ヘッダーメニューの Online Shop と BOUTIQUE のボタンが指す */
+  /** 公式オンラインショップ (Shopify、外部サイト・日本語のみ)。ヘッダー、フッター、#shop のボタンが指す */
   riceShopUrl: 'https://shop.najilaboule.com/',
   /** Instagram の公式アカウント (@najilaboule)。2026-09-15 に仮 URL から差し替え。verify-dist が href を照合する */
   instagramUrl: 'https://www.instagram.com/najilaboule/',
+  /** ヘッダーとフッターのリンク先 (並びと文言は i18n の MENU_LINKS と header.menu) */
+  get menuUrls() {
+    return { instagram: this.instagramUrl, shop: this.riceShopUrl };
+  },
 } as const;
 
 /**

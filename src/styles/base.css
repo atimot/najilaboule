@@ -5,7 +5,7 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--paper) url(../img/paper.png);
+    background: var(--paper) url(../assets/paper.png);
     color: var(--ink);
     /* まとめて font と書くと、圧縮のときに順番が変わり、下の "palt" 0 が効かなくなる。 */
     font-family: var(--font);
@@ -31,8 +31,13 @@
   h1, h2, h3, dt { font-feature-settings: "palt"; }
   dt { font-weight: var(--fw-strong); }
   p { text-wrap: pretty; }
-  img, picture { display: block; max-width: 100%; }
+  img { display: block; max-width: 100%; }
   img { height: auto; }
+  /* <picture> は枠を作らず、中の img をそのまま並べる */
+  picture { display: contents; }
+  source { display: none; }
+  /* 今の写真は橙が強いので、コーポレートサイトの写真の彩度に近づける */
+  main img { filter: saturate(0.74); }
   a { color: inherit; text-decoration: none; }
   :is(a, summary):focus-visible { outline: var(--ring) solid currentColor; outline-offset: 4px; }
 

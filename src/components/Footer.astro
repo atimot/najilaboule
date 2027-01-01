@@ -1,38 +1,29 @@
 ---
-import BrandLockup from '@/components/BrandLockup.astro';
 import { SITE } from '@/config';
+import { MENU_LINKS, getCopy } from '@/i18n';
+import Arrow from './Arrow.astro';
+import Logo from './Logo.astro';
 
+const t = getCopy(Astro.currentLocale);
 // 静的サイトなのでビルド時の年 (デプロイのたびに更新される)
 const year = new Date().getFullYear();
 ---
-
-<footer class="footer">
-  <!-- アイコン + ロゴのロックアップ。店名は著作権表記に文字であるので装飾扱い -->
-  <div class="footer__brand reveal">
-    <BrandLockup />
-  </div>
-  <p class="footer__copy">&copy; {year} {SITE.name}. All Rights Reserved.</p>
+<footer>
+  <Logo />
+  <nav aria-label="フッター">
+    {MENU_LINKS.map((key) => <a href={SITE.menuUrls[key]} target="_blank" rel="noopener noreferrer">{t.header.menu[key]}<span class="vh">（{t.common.externalLinkNote}）</span><Arrow /></a>)}
+  </nav>
+  <p class="src">© {year} {SITE.name}</p>
 </footer>
 
-<style>
-  .footer {
-    padding: var(--space-stack-xl) var(--space-section-x) var(--space-stack);
-    border-top: 1px solid var(--color-line-faint);
-    text-align: center;
-    color: var(--color-text-muted);
-  }
-
-  .footer__brand {
-    --lockup-height: var(--logo-height-footer);
-
-    margin-bottom: var(--space-stack);
-    color: var(--color-text-soft);
-  }
-
-  .footer__copy {
-    font-size: var(--text-caption);
-    line-height: var(--leading-caption);
-    letter-spacing: var(--tracking-wide);
-    font-variant-numeric: tabular-nums;
+<style is:global>
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-6); padding: var(--sp-7) var(--g); background: var(--sumi); color: var(--on-sumi); }
+  footer nav { display: flex; gap: var(--col-gap-footer); font-size: var(--fs-small); }
+  footer nav a { display: flex; align-items: center; gap: var(--sp-3); line-height: var(--tap); }
+  footer nav a:hover .ar { translate: 5px 0; }
+  footer .src { flex-basis: 100%; color: var(--on-sumi-sub); }
+  @media (max-width: 600px) {
+    footer { flex-direction: column; align-items: flex-start; gap: var(--sp-5); }
+    footer nav { flex-direction: column; gap: 0; }
   }
 </style>

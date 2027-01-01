@@ -1,122 +1,33 @@
 ---
-import { Picture } from 'astro:assets';
+/** 冒頭。炎の写真に、縦書きの題名と仏語の一文を重ねる。 */
 import { images } from '@/assets/images';
 import { getCopy } from '@/i18n';
+import { HERO_SIZES } from '@/lib/photo';
+import Photo from './Photo.astro';
 
 const t = getCopy(Astro.currentLocale);
 ---
-
-<section id="top" class="hero" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true">
-    <Picture
-      src={images.hero.src}
-      formats={['avif', 'webp']}
-      widths={[800, 1600, 2400]}
-      sizes="100vw"
-      alt=""
-      priority
-      class="hero__img"
-    />
-    <div class="hero__overlay"></div>
-  </div>
-  <div class="hero__content">
-    <!-- h1 は縦書き。文言の \n で右列「銀座の夜、」左列「米と汁を嗜む。」の 2 列になる -->
-    <h1 id="hero-title" class="hero__title">{t.hero.title}</h1>
-    <p class="hero__tagline">{t.hero.tagline}</p>
-  </div>
+<section id="top" class="hero" data-opening aria-labelledby="hero-title">
+  <Photo src={images.hero.src} alt="" sizes={HERO_SIZES} eager />
+  <h1 class="v" id="hero-title">{t.hero.title.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+  <p lang="fr">{t.hero.tagline}</p>
 </section>
 
-<style>
-  .hero {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-  }
+<style is:global>
+  .hero { position: relative; overflow: hidden; height: clamp(620px, 100vh, max(940px, 50vw)); background: var(--sumi); color: var(--on-photo); }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--shade) / 0.72), rgb(var(--shade) / 0) 38%), linear-gradient(to bottom, rgb(var(--shade) / 0.74), rgb(var(--shade) / 0) 28%), linear-gradient(to right, rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 56%); }
+  .hero h1 { position: absolute; z-index: 1; left: var(--title-in-hero); top: 50%; translate: 0 -54%; font-size: clamp(44px, min(5vw, 8vh), 76px); line-height: 1.75; letter-spacing: 0.16em; }
+  .hero p { position: absolute; z-index: 1; left: var(--g); bottom: 44px; letter-spacing: 0.04em; }
+  @media (prefers-reduced-motion: no-preference) { .hero img { animation: settle 5s var(--ease); } }
+  @keyframes settle { from { scale: 1.05; } }
 
-  .hero__bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  /* 開演: 0.15 → 0.7 に 1.2s で明るくなる (0 から始めないのは LCP を遅らせないため)。
-     slow-zoom は 20s で 1.1 → 1.2 倍を往復 (単一スケール、spec §14 #6) */
-  .hero :global(.hero__img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 40% 55%;
-    filter: saturate(0.8) brightness(0.8);
-    opacity: 0.7;
-    animation:
-      hero-photo-in 1.2s var(--ease-out) both,
-      slow-zoom 20s ease infinite alternate;
-  }
-
-  @keyframes hero-photo-in {
-    from { opacity: 0.15; }
-    to { opacity: 0.7; }
-  }
-
-  .hero__overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-brand) 70%, transparent),
-      color-mix(in srgb, var(--color-brand) 20%, transparent) 45%,
-      var(--color-brand)
-    );
-  }
-
-  /* 文字はコンテナ (80rem) の中に置く。h1 は右端、タグラインは左下 */
-  .hero__content {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    width: 100%;
-    max-width: var(--container);
-    height: 100%;
-    margin-inline: auto;
-    padding-inline: var(--space-section-x);
-  }
-
-  /* display サイズだが、縦書きなので高さに収まるよう 6.5vh を上限にする */
-  .hero__title {
-    margin-right: clamp(0px, 6vw, 96px);
-    writing-mode: vertical-rl;
-    font-size: min(var(--text-display-mobile), 6.5vh);
-    line-height: 1.7;
-    letter-spacing: var(--tracking-display);
-    white-space: pre-line;
-    animation: rise-in 1s var(--ease-out) 0.5s both;
-  }
-
-  .hero__tagline {
-    position: absolute;
-    bottom: clamp(48px, 10vh, 96px);
-    left: var(--space-section-x);
-    font-size: var(--text-body-mobile);
-    line-height: var(--leading-body);
-    letter-spacing: var(--tracking-wide);
-    color: var(--color-text-muted);
-    animation: fade-in 1s var(--ease-out) 0.9s both;
-  }
-
-  @media (min-width: 48rem) {
-    .hero__content {
-      padding-inline: var(--space-section-x-md);
-    }
-
-    .hero__title {
-      font-size: min(var(--text-display), 6.5vh);
-    }
-
-    .hero__tagline {
-      left: var(--space-section-x-md);
-      font-size: var(--text-body);
-    }
+  @media (max-width: 1100px) { .hero img { object-position: 38% 50%; } }
+  @media (max-width: 900px) { .hero h1 { top: var(--title-top); translate: none; } }
+  @media (max-width: 600px) {
+    .hero { height: clamp(620px, 92vh, 760px); }
+    /* 炎を題名の右下に見せるため、写真を下に寄せて小さく置く */
+    .hero img { top: auto; height: 66%; object-position: 34% 50%; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
+    .hero p { bottom: 32px; }
   }
 </style>

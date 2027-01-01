@@ -1,0 +1,20 @@
+---
+/** オンラインショップへの案内。 */
+import { SITE } from '@/config';
+import { getCopy } from '@/i18n';
+
+const t = getCopy(Astro.currentLocale);
+---
+<section id="shop" class="side stone" aria-labelledby="shop-title">
+  <h2 id="shop-title">{t.boutique.title.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h2>
+  <div>
+    <p>{t.boutique.body}</p>
+    <a class="btn" href={SITE.riceShopUrl} target="_blank" rel="noopener noreferrer">{t.boutique.cta}<span class="vh">（{t.common.externalLinkNote}）</span></a>
+  </div>
+</section>
+
+<style is:global>
+  #shop p { white-space: pre-line; margin-bottom: var(--sp-6); }
+  #shop .btn { background: var(--ink); color: var(--paper); }
+  #shop .btn:hover { background: var(--ink-hover); }
+</style>
