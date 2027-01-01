@@ -8,44 +8,35 @@ export const ja: Copy = {
   },
   common: {
     skipToContent: '本文へスキップ',
-    navLabel: 'メインナビゲーション',
+    navLabel: 'メインメニュー',
     externalLinkNote: '外部サイト・新しいタブで開きます',
   },
   header: {
-    kana: 'ナジラブール',
-    menuLabel: 'メニュー',
-    menu: { instagram: 'Instagram', shop: 'Online Shop' },
+    menuOpen: 'メニュー',
+    menuClose: '閉じる',
+    menu: { instagram: 'Instagram', shop: 'オンラインショップ' },
   },
   hero: {
     // 縦書き。\n で右列「銀座の夜、」左列「米と汁を嗜む。」の 2 列になる
     title: '銀座の夜、\n米と汁を嗜む。',
     tagline: 'Riz et Soupe, et un peu d’alcool.',
   },
-  // 献立の 4 章。本文は縦書きで 1 行 = 1 列になるので、1 行 23 文字以内に収める (Chapter.astro の高さ 420px に折り返さずに入る上限)。
-  // 見出しも 1 列 = 1 行で、1 列 9 文字以内 (PC の 40px × 1.1 × 9 = 396px が高さ 420px に入る上限)。2 列にするときは \n で明示する
+  // 献立の 4 章。題名は縦書きの 1 列で、折り返さない
   chapters: {
     concept: {
-      number: '壱',
-      label: 'MARMITE',
       title: '一合、一会。',
       body: 'ご注文のあとに火を入れ、一釜ずつ炊き上げます。\n蓋を開けた瞬間の湯気と、粒の艶。\n炊きたてのお米を、そのままお楽しみください。',
     },
     sake: {
-      number: '弐',
-      label: 'L’ATTENTE',
       title: '待つという、贅沢。',
       body: '釜が湯気を上げるまでの、ひととき。\nただの待ち時間ではなく、銀座の夜の余白です。\n盃を傾けながら、ゆっくりとお過ごしください。',
     },
     obanzai: {
-      number: '参',
-      label: 'SYUNSAI',
       // 「駿菜」は造語 (あえて「旬菜」ではない)。本文の「旬菜」は普通の語
       title: '寄り添う、駿菜。',
       body: '盃の肴に、炊きたての米の相手に。\n旬菜を、小鉢にひとつずつ仕立てました。\nお好みのものを、お選びください。',
     },
     riz: {
-      number: '四',
-      label: 'RIZ ET SOUPE',
       title: 'そして、一膳。',
       body: '釜で炊きあがったお米を、心ゆくまで。\n旬菜と、備え付けの汁を添えて。\n銀座の夜の締めくくりに、静かな一膳を。',
     },
@@ -53,13 +44,15 @@ export const ja: Copy = {
   boutique: {
     title: 'この一粒を、\nご自宅へ。',
     body: '当店のお米は、オンラインショップでもお求めいただけます。\n店で出会った味を、ご家庭の食卓でも。',
-    ctaAriaLabel: 'オンラインショップ（外部サイト・新しいタブで開きます）',
+    cta: 'オンラインショップを開く',
   },
   access: {
-    label: 'ACCÈS',
-    address: '東京都中央区銀座6-12-12\n銀座ステラビル2階',
-    hoursMain: '営業時間 20:00 – 23:30',
-    hoursClosed: '定休日 土日祝日',
+    title: 'お店の案内',
+    address: { label: '場所', value: '東京都中央区銀座6-12-12\n銀座ステラビル2階' },
+    hours: { label: '営業時間', value: '20:00〜23:30' },
+    closed: { label: '定休日', value: '土日祝日' },
+    nameLabel: '店名',
+    phoneLabel: '電話',
     mapTitle: '店舗の地図 — 東京都中央区銀座6-12-12 銀座ステラビル2階',
   },
 };

@@ -1,0 +1,27 @@
+/* 全ページに共通する組み方。左に見出し、右に内容を 3:9 で置く。トップの場面と、お問い合わせの案内にも使う。 */
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  /* 見出しを、右の内容の1行目と同じ高さに揃える。一覧のときは、最初の行の名前に揃う */
+  align-items: baseline;
+  padding: var(--v) var(--g);
+}
+/* 項目の一覧は、行の余白を先頭だけ外し、見出しとの間を文章のときと揃える */
+.side > .facts > :first-child, .side > div > .facts > :first-child { padding-top: 0; }
+.stone { background: var(--stone); --facts-line: var(--line-on-stone); }
+
+/* 写真のないページの冒頭。上の帯のために空けた高さ（Base.astro の .ptop）と足して、題名が --title-top から始まる。左は、行間が足す空きを引いて、見える文字の端をロゴや本文の端に揃える */
+.doc { padding-top: var(--sp-7); align-items: start; }
+.doc h1.v { justify-self: start; font-size: var(--fs-title); font-weight: var(--fw-text); line-height: var(--lh-heading); letter-spacing: var(--ls-title); margin-left: calc(-1 * var(--trim)); }
+
+/* 読ませる文章 */
+.rd { max-width: var(--measure); line-height: var(--lh-read); }
+.rd > * + * { margin-top: 1.8em; }
+
+@media (max-width: 1100px) {
+  .side { grid-template-columns: 272px minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .side { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-6); }
+  .doc h1.v { writing-mode: horizontal-tb; margin-left: 0; font-size: var(--fs-h2); letter-spacing: var(--ls-heading); font-feature-settings: "palt"; }
+}

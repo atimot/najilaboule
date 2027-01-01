@@ -2,7 +2,7 @@ import { ja } from '../content/ja';
 import type { Copy, Lang } from './types';
 
 export { CHAPTER_KEYS, MENU_LINKS } from './types';
-export type { Chapter, ChapterKey, Copy, Lang, MenuLink, TitledText } from './types';
+export type { ChapterKey, Copy, Lang, MenuLink, TitledText } from './types';
 
 /** 英語版を足すときは 'en' を追加し、getCopy で en を返す */
 export const SUPPORTED_LANGS = ['ja'] as const satisfies readonly Lang[];

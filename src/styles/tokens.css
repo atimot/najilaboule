@@ -1,84 +1,166 @@
-/* DESIGN.md のフロントマター (colors / typography / spacing / rounded) を :root に写したもの。
-   正は DESIGN.md。値を変えるときは DESIGN.md → ここ の順で揃え、npm run lint:design を通す */
-:root {
-  /* colors */
-  --color-brand: #241816;
-  --color-brand-dark: #1f1513;
-  --color-brand-light: #2a1d1b;
-  --color-accent: #C8A67B;
-  --color-text: #f8f8f8;
-  --color-text-soft: oklch(87.2% 0.01 258.338);
-  --color-text-muted: oklch(70.7% 0.022 261.325);
-  --color-line-strong: rgba(255, 255, 255, 0.5);
-  --color-line: rgba(255, 255, 255, 0.2);
-  --color-line-faint: rgba(255, 255, 255, 0.05);
-  --color-scrollbar-thumb: #443330;
-  --color-dot-white: #FFFFFF;
-  --color-dot-black: #000000;
-  /* ドット 9 色は公式アイコン (public/favicon.svg) の値が正。黒ドットの縁取りは dot-white */
-  --color-dot-red: #E70012;
-  --color-dot-blue: #00A0EA;
-  --color-dot-yellow: #FFF100;
-  --color-dot-green: #23AC38;
-  --color-dot-orange: #E95412;
-  --color-dot-pink: #E84191;
-  --color-dot-purple: #611987;
+/* 色、文字の大きさ、行間、余白の値。ここを直すと、全ページに反映される。
+   トークンを計算で組み合わせるのは、このファイルの中だけにする。役割の名前を付け、使う側は1つだけ参照する（向きを逆にする calc(-1 * var(--x)) は使ってよい）。
+   値はコーポレートサイト (najilaboule-site) の src/styles/tokens.css と揃える。使い分けは DESIGN.md を参照。 */
+@layer base {
+  :root {
+    color-scheme: light;
+    --paper: #f6f6f3;
+    --stone: #e6e6e1;
+    --sumi: #15181d;
+    --ink: #1a1c20;
+    --sub: #575b62;
+    --line: #c9cac6;
+    --line-on-stone: #c0c1bb;
+    --ai: #2c3d66;
+    --on-sumi: #f1f1ee;
+    --on-sumi-sub: #a5a9b0;
+    --on-photo-sub: #b9bdc4;
+    --line-on-sumi: #3a3f48;
+    /* 写真の上の文字と線 */
+    --on-photo: #fff;
+    --line-on-photo: rgb(255 255 255 / 0.22);
+    /* 写真の上に重ねる影。濃さは場所ごとに rgb(var(--shade) / 0.5) のように書く */
+    --shade: 12 15 19;
+    /* 墨色の地で、割合を示す線の下地 */
+    --gauge: #565b64;
+    /* 入力欄の地、ボタン */
+    --white: #fff;
+    --ink-hover: #30343b;
+    --field-line: #8b8e93;
+    --error: #9b2c22;
 
-  /* typography: --font-zen-old-mincho は Astro Fonts API が定義する (和文も欧文も 1 書体) */
-  --font-serif: var(--font-zen-old-mincho), serif;
-  --text-display: 3.5rem;
-  --text-display-mobile: 2.25rem;
-  --leading-display: 1.11;
-  --tracking-display: 0.2em;
-  --text-headline: 2.5rem;
-  --text-headline-mobile: 1.875rem;
-  --leading-headline: 1.2;
-  --text-title: 1.875rem;
-  --text-title-mobile: 1.5rem;
-  --leading-title: 1.625;
-  --text-body: 1rem;
-  --text-body-mobile: 0.875rem;
-  --leading-body: 2;
-  --text-menu: 0.875rem;
-  --leading-menu: 1.43;
-  --text-label: 0.75rem;
-  --leading-label: 1.33;
-  --text-caption: 10px;
-  --leading-caption: 1.5;
-  --tracking-wide: 0.1em;
-  --tracking-wider: 0.2em;
-  --tracking-widest: 0.3em;
+    /* 動き。触れたときの反応と、上の帯の出方に使う */
+    --time: 0.5s;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  /* spacing */
-  --space-section-x: 24px;
-  --space-section-x-md: 80px;
-  --space-section-y: 96px;
-  --space-section-y-md: 160px;
-  --space-header: 24px;
-  --space-header-md: 40px;
-  --space-stack: 32px;
-  --space-stack-lg: 48px;
-  --space-stack-xl: 64px;
-  --space-card-gap: 96px;
-  --space-card-gap-md: 128px;
+    /* 線。一覧の区切りと、一覧の始まり。石の色の地では、色だけを --line-on-stone に替える */
+    --rule: 1px solid var(--line);
+    --rule-strong: 1px solid var(--ink);
+    /* キーボードで選んでいるものの枠と、エラーの枠の太さ */
+    --ring: 2px;
+    /* 文字から下線までの距離 */
+    --ul: 6px;
 
-  /* logo (アイコン + ロゴのロックアップの高さ。DESIGN.md Brand Lockup) */
-  --logo-height: 48px;
-  --logo-height-mobile: 28px;
-  --logo-height-footer: 40px;
-  --logo-height-access: 72px;
-  --logo-height-access-mobile: 52px;
+    /* 書体 */
+    --font: var(--font-noto-serif-jp), "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    /* 太さ。統計の大きな数字だけは、部品に直接書いてある */
+    --fw-text: 400;    /* 本文、大きな見出し */
+    --fw-name: 500;    /* 小見出し、一覧の名前、リンク */
+    --fw-strong: 600;  /* 項目名、ボタン、強調 */
+    /* 字間。冒頭の言葉、ロゴ、数字、スマホのお店の案内文は、部品に直接書いてある */
+    --ls-title: 0.24em;   /* 縦書きの題名 */
+    --ls-name: 0.1em;     /* 品種名 */
+    --ls-heading: 0.08em; /* 見出し */
+    --ls-sub: 0.06em;     /* 小見出し、一覧の名前、添える言葉 */
 
-  /* rounded */
-  --radius-none: 0px;
-  --radius-full: 9999px;
-  --radius-scrollbar: 4px;
+    /* 文字の大きさ。PCとスマホ（900px以下）で変えるものは、下の @media で上書きする。
+       ここにない大きさは、その場面だけのもので、部品に直接書いてある */
+    --fs-note: 14px;   /* 注記 */
+    --fs-small: 15px;  /* メニュー、リンク、補足 */
+    --fs-body: 16px;   /* 本文 */
+    --fs-sub: 20px;    /* 小見出し、一覧の名前 */
+    --fs-lead: 24px;   /* 品種名に添える言葉 */
+    --fs-h2: 32px;     /* 見出し */
+    --fs-title: 52px;  /* 縦書きの題名 */
 
-  /* layout / motion (DESIGN.md 本文 Layout / Motion Grammar) */
-  --container: 80rem;
-  --container-narrow: 48rem;
-  --ease-out: cubic-bezier(0, 0, 0.58, 1);
-  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
-  --duration-hover: 300ms;
-  --duration-button: 500ms;
+    /* 行間。縦書き、大きな数字、1行だけのメニューやボタンは、部品に直接書いてある */
+    --lh-heading: 1.6; /* 見出し */
+    --lh-list: 1.8;    /* 一覧、注記、添える言葉 */
+    --lh-body: 2;      /* 本文 */
+    --lh-read: 2.25;   /* 読ませる文章 */
+
+    /* 品種名。-m と -s は狭い画面用で、切り替える幅はページごとに決める */
+    --fs-name: max(100px, 9.2 * var(--u));
+    --fs-name-m: 72px;
+    --fs-name-s: 64px;
+
+    /* 画面の幅の1/100。中身の最大幅は、左右の余白を除いて1200px（余白を含めて1348px）なので、13.48pxで止まる。
+       1348pxより広い画面では、1348pxのときの組み方のまま中央に置く。PCの組み方の幅は vw ではなくこれで書く */
+    --u: min(1vw, 13.48px);
+    /* 中身の外側に残る余白。画面が1348pxを超えた分の半分 */
+    --side: max(0px, (100vw - 1348px) / 2);
+    /* 中身の内側の余白 */
+    --gi: max(22px, 5.5 * var(--u));
+    /* 画面の端から文字までの余白 */
+    --g: calc(var(--side) + var(--gi));
+    /* 片側に寄せた写真。--pe は画面の端から写真まで、--pw は写真の幅に足す分。
+       1100pxまでは画面の端につけ、1101pxからは文字の端に揃える */
+    --pe: 0px;
+    --pw: 0px;
+    /* 冒頭で、上の帯のために空ける高さ */
+    --head: 112px;
+    /* 縦書きの題名の上端。画面の上から測る */
+    --title-top: 176px;
+    /* 見出しの行間が、文字の外側に足す空き。端に揃えるとき、この分を引く */
+    --trim: calc((var(--lh-heading) - 1) * 0.5em);
+    /* 縦書きの題名の、画面の端からの余白。見える文字の端が、ロゴ、メニュー、本文の端（--g）に揃う。右に置くときも左に置くときも使う */
+    --title-in: calc(var(--g) - var(--trim));
+    /* 同じ余白を、冒頭の言葉で使うとき。行間（1.75）が足す空き 0.375em と、--trim の 0.3em との差を引く */
+    --title-in-hero: calc(var(--title-in) - 0.075em);
+    /* スマホで写真に重ねる題名と品種名の、写真の上端や上の帯の下端からの余白 */
+    --title-gap: calc(var(--g) + var(--sp-5));
+    /* 画面の上に残る、縮めた帯の高さ */
+    --head-fix: 68px;
+    /* 縮めた帯の下に区画の頭が来たとき、題名が --title-top から始まる余白 */
+    --title-top-fix: calc(var(--title-top) - var(--head-fix));
+    /* トップの協力店へリンクで移ったとき、上に空ける高さ。横に並ぶ写真の頭まで見せる */
+    --partner-top: calc(31 * var(--u));
+    /* 余白の段階。細かな余白は、ここから選ぶ。8pxより小さい微調整、位置を合わせるための補正、冒頭の場面、上の帯、ボタンは、部品に直接書いてある */
+    --sp-1: 8px;
+    --sp-2: 12px;
+    --sp-3: 16px;
+    --sp-4: 24px;
+    --sp-5: 32px;
+    --sp-6: 48px;
+    --sp-7: 64px;
+    --sp-8: 96px;
+    /* 横に並べた段の間 */
+    --col-gap: max(var(--sp-5), 6 * var(--u));
+    --col-gap-shops: max(var(--sp-4), 2.6 * var(--u));  /* トップのお店の、12に分けた列 */
+    --col-gap-footer: max(var(--sp-5), 5 * var(--u));   /* 下のメニュー */
+    /* PCで片側に寄せた写真の幅 */
+    --w-photo: calc(44 * var(--u) + var(--pw));       /* お米 */
+    --w-photo-shop: calc((100% - 11 * var(--col-gap-shops)) * 7 / 12 + 6 * var(--col-gap-shops));  /* お店。トップのお店と同じ、12列のうちの7列分 */
+    --w-photo-kind: min(50vw, 712px);  /* 品種のページの冒頭。写真の縦横比を保つため、--u では止めない */
+    --w-photo-think: min(38vw, 520px); /* トップの「考え」。同じ理由で、--u では止めない */
+    /* 「考え」の写真と左端が揃う、すぐ下の区画の右の段 */
+    --w-under-think: calc(var(--w-photo-think) + var(--pe) - var(--g));
+    /* トップのお米の、品種名の列の幅と、写真の高さ */
+    --w-name: calc(18 * var(--u));
+    --h-rice: calc(52.5 * var(--u));
+    /* 品種のページの冒頭の高さ。上の帯と合わせて、1画面に収める */
+    --h-kind: clamp(560px, 100vh - var(--head), 860px);
+    /* --g の内側に置いた写真を、--pe の位置まで外に広げる。ずらす分と、片側だけ広げた幅 */
+    --bleed: calc(var(--pe) - var(--g));
+    --w-bleed: calc(100% - var(--bleed));
+    /* 見出しと、すぐ下の本文の間 */
+    --under-h: 24px;
+    /* 文章の幅の上限。列がこれより狭いときは、列の幅に合わせる。
+       --measure か --fs-body を変えたら、src/lib/richtext.ts の sizes も直す */
+    --measure: 40em;      /* 文章だけを置くところ */
+    --measure-side: 35em; /* 横に写真があるところ */
+    /* 押せるものの高さの下限 */
+    --tap: 44px;
+    /* LP だけの値。--w-tray は冒頭と「そして、一膳。」の膳の写真の幅。4:5 なので、幅を画面の高さの 8 割までにすると 1 画面に収まる */
+    --w-tray: min(50vw, max(440px, 80vh), 880px);
+    --w-photo-moment: calc(56 * var(--u)); /* 蓋が上がる */
+    --w-photo-pick: calc(33 * var(--u));   /* 選ぶ小鉢 */
+    --w-photo-grain: min(100%, calc(50 * var(--u))); /* 生の米 */
+    --ratio-room: 16/9;                    /* 待つ部屋 */
+    --fade-x: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    --fade-y: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    /* 写真の比率。全幅の写真は、画面の高さに合わせる */
+    --ratio-wide: 3/2; /* 場面を見せる写真 */
+    --ratio-tall: 4/5; /* お米を大きく見せる写真 */
+    --ratio-over: 2/3; /* 上の何もないところに、題名を重ねる写真 */
+    /* 重なり順。帯の中のメニューや、写真と文字の前後は、部品に直接書いてある */
+    --z-head: 5;
+    --z-skip: 10;
+    /* 区画の上下の余白 */
+    --v: 160px;
+  }
+  @media (min-width: 1101px) { :root { --pe: var(--g); --pw: calc(-1 * var(--gi)); } }
+  @media (min-width: 1760px) { :root { --h-rice: calc(56 * var(--u)); } }
+  @media (max-width: 900px) { :root { --v: 96px; --under-h: 16px; --head: 84px; --title-top: calc(var(--head) + var(--title-gap)); --partner-top: calc(60px + var(--sp-5)); --w-bleed: calc(100% + 2 * var(--g)); --fs-lead: 20px; --fs-h2: 26px; --fs-title: 40px; --lh-read: 2.1; } }
+  @media (max-width: 600px) { :root { --head-fix: 60px; } }
 }

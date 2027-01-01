@@ -1,9 +1,8 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import { ja } from './src/content/ja';
 import { SITE } from './src/config';
-import { imageAlts } from './src/assets/alts';
 
-/** ページで使う全文字 (Zen Old Mincho を使用文字だけにサブセットするため) */
+/** ページで使う全文字 (Noto Serif JP を使用文字だけにサブセットするため) */
 function collectGlyphs(...sources: unknown[]): string[] {
   const chars = new Set<string>();
   const walk = (v: unknown) => {
@@ -12,10 +11,10 @@ function collectGlyphs(...sources: unknown[]): string[] {
     else if (v && typeof v === 'object') Object.values(v).forEach(walk);
   };
   sources.forEach(walk);
-  // 欧文ラベル (RIZ / RESERVATION / ONLINE SHOP / All Rights Reserved など) はコンポーネントに直書きされ
-  // ここからは集められないため、印刷可能な ASCII 全部と記号を保険として含める
+  // 印刷可能な ASCII 全部と記号は、コンポーネントに直接書かれることがあるので保険として含める
   for (let code = 0x20; code <= 0x7e; code++) chars.add(String.fromCharCode(code));
-  for (const c of '©–—’“”…↗') chars.add(c);
+  for (const c of '©–—’“”…、。（）「」・〜') chars.add(c);
+  chars.delete('\n');
   return [...chars];
 }
 
@@ -27,25 +26,18 @@ export default defineConfig({
   compressHTML: true,
   fonts: [
     {
-      name: 'Zen Old Mincho',
-      cssVariable: '--font-zen-old-mincho',
+      name: 'Noto Serif JP',
+      cssVariable: '--font-noto-serif-jp',
       provider: fontProviders.google(),
-      weights: [400, 700],
+      weights: ['400 600'],
       styles: ['normal'],
       subsets: ['japanese'],
       fallbacks: ['serif'],
-      // 使用文字だけにサブセット。ビルドで問題が出たら options を外して unicode-range スライスに任せる (spec §16)
       options: {
         experimental: {
-          glyphs: collectGlyphs(ja, SITE, imageAlts),
+          glyphs: collectGlyphs(ja, SITE),
         },
       },
     },
   ],
-  vite: {
-    build: {
-      // Lightning CSS が animation-timeline を animation ショートハンドに畳み込み無効な宣言を出すため、esbuild で圧縮する
-      cssMinify: 'esbuild',
-    },
-  },
 });

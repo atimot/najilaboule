@@ -1,6 +1,8 @@
 ---
 import { Font } from 'astro:assets';
-import '@/styles/global.css';
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import '@/styles/page.css';
 import { SITE, buildJsonLd } from '@/config';
 import { getCopy, SUPPORTED_LANGS, type Lang } from '@/i18n';
 
@@ -20,7 +22,7 @@ const jsonLd = buildJsonLd(canonical, ogImage);
 ---
 
 <!doctype html>
-<html lang={lang} class="dark" style="color-scheme: dark">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,7 +39,7 @@ const jsonLd = buildJsonLd(canonical, ogImage);
         </>
       )
     }
-    <meta name="theme-color" content="#241816" />
+    <meta name="theme-color" content="#15181d" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32x32.png`} />
     <link rel="icon" type="image/png" sizes="16x16" href={`${base}favicon-16x16.png`} />
@@ -57,7 +59,7 @@ const jsonLd = buildJsonLd(canonical, ogImage);
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 
-    <Font cssVariable="--font-zen-old-mincho" />
+    <Font cssVariable="--font-noto-serif-jp" />
     {
       preload && (
         <link rel="preload" as="image" type={preload.type} imagesrcset={preload.srcSet} imagesizes={preload.sizes} fetchpriority="high" />
@@ -65,7 +67,16 @@ const jsonLd = buildJsonLd(canonical, ogImage);
     }
   </head>
   <body>
-    <a class="skip-link" href="#main">{t.common.skipToContent}</a>
+    <a class="skip vh" href="#main">{t.common.skipToContent}</a>
+    <!-- 印。Logo.astro が <use href="#mark"> で使う -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="mark" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="3.333">
+          <circle cx="50" cy="50" r="48.333"></circle>
+          <path d="M25 76.667V25H50A25 25 0 0 1 75 50V76.667M31.667 76.667V31.667H50A18.333 18.333 0 0 1 68.333 50V76.667M38.334 76.667V38.334H50A11.666 11.666 0 0 1 61.666 50V76.667"></path>
+        </g>
+      </symbol>
+    </svg>
     <slot />
   </body>
 </html>
