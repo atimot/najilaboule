@@ -54,7 +54,7 @@ const facts = [
       <Chapter id="sake" flip title={c.sake.title} body={c.sake.body} main={p.sake[0]} sub={p.sake[1]} />
       <Chapter id="obanzai" class="stone" title={c.obanzai.title} body={c.obanzai.body} main={p.obanzai[0]} sub={p.obanzai[1]} />
 
-      <Chapter id="riz" flip class="wide" title={c.riz.title} body={c.riz.body} main={p.riz[0]} sub={p.riz[1]} mainSizes="max(100vw, 90vh)" subSizes="(max-width: 900px) 72vw, min(50vw, 600px)" />
+      <Chapter id="riz" flip title={c.riz.title} body={c.riz.body} main={p.riz[0]} sub={p.riz[1]} />
 
       <section id="shop" class="side stone">
         <h2>{t.boutique.title.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h2>
@@ -101,7 +101,7 @@ const facts = [
   #concept .main { object-position: 50% 50%; }
   #sake .main { object-position: 38% 50%; }
   #sake img { filter: saturate(0.5) brightness(0.94); }
-  #riz .main { object-position: 50% 35%; }
+  #riz .main { object-position: 14% 50%; }
 
   #shop p { white-space: pre-line; margin-bottom: var(--sp-6); }
   #shop .btn { background: var(--ink); color: var(--paper); }
