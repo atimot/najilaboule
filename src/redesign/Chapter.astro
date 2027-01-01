@@ -1,0 +1,58 @@
+---
+/** 献立の1章。大きな縦長の写真、縦書きの題名、文章と小さな写真を並べる。トップの「お米の販売」と同じ組み方。 */
+import type { SiteImage } from '@/assets/images';
+import Photo from './Photo.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  body: string;
+  main: SiteImage;
+  sub: SiteImage;
+  /** 大きな写真を右に置く */
+  flip?: boolean;
+  class?: string;
+  mainSizes?: string;
+  subSizes?: string;
+}
+const { id, title, body, main, sub, flip = false, class: className, mainSizes = '(max-width: 900px) 100vw, min(44vw, 593px)', subSizes = '(max-width: 900px) 72vw, min(32vw, 430px)' } = Astro.props;
+---
+<section id={id} class:list={['ch', { flip }, className]}>
+  <Photo class="main" src={main.src} alt={main.alt.ja} sizes={mainSizes} />
+  <h2 class="v">{title}</h2>
+  <p>{body}</p>
+  <Photo class="sub" src={sub.src} alt={sub.alt.ja} sizes={subSizes} />
+</section>
+
+<style is:global>
+  .ch { display: grid; grid-template: auto 1fr / var(--w-photo) var(--w-name) minmax(0, 1fr); padding: 0 var(--g) var(--v) var(--pe); }
+  .ch.first, .ch.stone { padding-top: var(--v); }
+  .ch p { white-space: pre-line; line-height: var(--lh-read); }
+  .ch .main { grid-area: 1 / 1 / 3; width: 100%; aspect-ratio: var(--ratio-tall); object-fit: cover; }
+  .ch .v { grid-area: 1 / 2 / 3; justify-self: center; font-size: var(--fs-title); line-height: var(--lh-heading); letter-spacing: var(--ls-title); }
+  .ch p { grid-area: 1 / 3; margin-top: calc(-0.5em * (var(--lh-read) - 1)); }
+  .ch .sub { grid-area: 2 / 3; align-self: end; width: 100%; aspect-ratio: var(--ratio-wide); object-fit: cover; }
+  .ch.flip { grid-template-columns: minmax(0, 1fr) var(--w-name) var(--w-photo); padding-inline: var(--g) var(--pe); }
+  .ch.flip .main { grid-column: 3; }
+  .ch.flip :is(p, .sub) { grid-column: 1; }
+
+  /* 最後の章だけ、場面を全幅の写真で見せ、その下に小さな写真、題名、文章を置く */
+  @media (min-width: 901px) {
+    .ch.wide { grid-template: auto auto / var(--w-photo-shop) minmax(96px, 1fr) minmax(0, 20em); row-gap: var(--sp-8); padding-inline: var(--g); }
+    .ch.wide .main { grid-area: 1 / 1 / 2 / 4; width: 100vw; max-width: none; height: clamp(460px, 46vw, 88vh); aspect-ratio: auto; margin-left: calc(-1 * var(--g)); }
+    .ch.wide .sub { grid-area: 2 / 1; }
+    .ch.wide .v { grid-area: 2 / 2; }
+    .ch.wide p { grid-area: 2 / 3; align-self: end; margin-bottom: calc(-0.5em * (var(--lh-read) - 1)); }
+  }
+
+  /* スマホは、大きな写真の下に、文章と小さな写真、右に縦書きの題名を置く */
+  @media (max-width: 900px) {
+    .ch, .ch.flip { grid-template: auto auto 1fr / minmax(0, 1fr) auto; column-gap: var(--sp-4); padding-inline: var(--g); }
+    .ch .main, .ch.flip .main { grid-area: 1 / 1 / 2 / 3; width: calc(100% + 2 * var(--g)); max-width: none; margin: 0 calc(-1 * var(--g)) var(--sp-7); }
+    .ch .v { grid-area: 2 / 2 / 4; margin-right: calc(-1 * var(--trim)); }
+    .ch p, .ch.flip p { grid-area: 2 / 1; }
+    .ch .sub, .ch.flip .sub { grid-area: 3 / 1; margin-top: var(--sp-6); }
+    .ch.stone { padding-top: 0; }
+    .ch.wide .main { object-position: 14% 50%; }
+  }
+</style>

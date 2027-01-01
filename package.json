@@ -18,9 +18,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@fontsource-variable/noto-serif-jp": "^6.0.2",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.4",
     "astro": "^7.3.5",
+    "budoux": "^0.11.0",
+    "node-html-parser": "^9.1.0",
     "typescript": "^6.0.3"
   }
 }

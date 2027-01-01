@@ -1,0 +1,15 @@
+---
+interface Props {
+  down?: boolean;
+}
+const { down = false } = Astro.props;
+---
+<i class:list={['ar', { d: down }]} aria-hidden="true"></i>
+
+<style is:global>
+  .ar { flex: none; display: block; position: relative; width: 30px; height: 9px; justify-self: end; transition: translate var(--time) var(--ease); }
+  .ar::before { content: ""; position: absolute; left: 0; right: 1px; top: 4px; height: 1px; background: currentColor; }
+  .ar::after { content: ""; position: absolute; right: 1px; top: 1px; width: 7px; height: 7px; border: solid; border-width: 1px 1px 0 0; rotate: 45deg; }
+  .ar.d { rotate: 90deg; margin: var(--sp-2) 0 var(--sp-2) -10px; }
+  @media (prefers-reduced-motion: reduce) { .ar { transition: none; } }
+</style>
