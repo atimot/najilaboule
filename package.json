@@ -18,7 +18,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "@fontsource-variable/noto-serif-jp": "^6.0.2",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.4",
     "astro": "^7.3.5",

@@ -1,6 +1,6 @@
 // dist/index.html の不変条件を検査する。`npm run build` の最後に走る。
 // 検査を足すときは checks に [名前, 真偽値] を追加する。
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
 const count = (re) => (html.match(re) ?? []).length;
@@ -29,7 +29,8 @@ const checks = [
   ['試作のページが残っていない', readdirSync(new URL('../dist/', import.meta.url)).every((name) => !name.startsWith('redesign'))],
   ['noindex が付いていない', !/noindex/.test(html)],
   ['Google Fonts への外部参照がない', !/fonts\.(googleapis|gstatic)\.com/.test(html + css)],
-  ['Noto Serif JP の @font-face が自前ホストされている', /@font-face\{[^}]*NotoSerifJPVariable[^}]*\/_astro\/[^}]*\.woff2/.test(css)],
+  ['Noto Serif JP の @font-face が自前ホストされている', /@font-face[^}]*Noto Serif JP[^}]*_astro\/fonts\//.test(html)],
+  ['フォントは使う文字だけに絞ってある (300KB 未満)', (() => { const dir = new URL('../dist/_astro/fonts/', import.meta.url); const size = readdirSync(dir).reduce((sum, f) => sum + statSync(new URL(f, dir)).size, 0); return size > 0 && size < 300_000; })()],
   ['canonical', html.includes('<link rel="canonical" href="https://najilaboule.com/"')],
   ['JSON-LD Restaurant', /<script type="application\/ld\+json">\s*\{"@context":"https:\/\/schema\.org","@type":"Restaurant"/.test(html)],
   ['og:image', html.includes('content="https://najilaboule.com/images/ogp.jpg"')],

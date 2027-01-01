@@ -2,6 +2,7 @@
 /** 献立の1章。大きな縦長の写真、縦書きの題名、文章と小さな写真を並べる。コーポレートサイトのトップの「お米の販売」と同じ組み方。 */
 import { images } from '@/assets/images';
 import { getCopy, type ChapterKey } from '@/i18n';
+import { coverSizes } from '@/lib/photo';
 import Photo from './Photo.astro';
 
 interface Props {
@@ -15,12 +16,14 @@ const { id, flip = false, class: className } = Astro.props;
 const lang = Astro.currentLocale === 'en' ? 'en' : 'ja';
 const { title, body } = getCopy(lang).chapters[id];
 const [main, sub] = images.chapters[id];
+const mainSizes = coverSizes(main.src, 4 / 5, { phone: 100, pc: 44, max: 593 });
+const subSizes = coverSizes(sub.src, 3 / 2, { phone: 72, pc: 34, max: 470 });
 ---
 <section id={id} aria-labelledby={`${id}-title`} class:list={['ch', { flip }, className]}>
-  <Photo class="main" src={main.src} alt={main.alt[lang]} sizes="(max-width: 900px) 100vw, min(44vw, 593px)" />
+  <Photo class="main" src={main.src} alt={main.alt[lang]} sizes={mainSizes} />
   <h2 class="v" id={`${id}-title`}>{title}</h2>
   <p>{body}</p>
-  <Photo class="sub" src={sub.src} alt={sub.alt[lang]} sizes="(max-width: 900px) 72vw, min(34vw, 470px)" />
+  <Photo class="sub" src={sub.src} alt={sub.alt[lang]} sizes={subSizes} />
 </section>
 
 <style is:global>

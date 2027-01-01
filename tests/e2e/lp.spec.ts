@@ -4,6 +4,26 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./');
 });
 
+/** フォントにない文字が混ざると、その字だけ別の書体になる (astro.config.ts の collectGlyphs で集める) */
+test('ページの文字がすべてフォントに入っている', async ({ page }) => {
+  const missing = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const family = getComputedStyle(document.body).fontFamily.split(',')[0];
+    const draw = (char: string, font: string) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 48;
+      const context = canvas.getContext('2d')!;
+      context.font = `32px ${font}`;
+      context.fillText(char, 4, 38);
+      return canvas.toDataURL();
+    };
+    const chars = [...new Set(document.body.innerText)].filter((char) => char.trim());
+    // 代わりの書体を変えても同じ形なら、このフォントで描けている
+    return chars.filter((char) => draw(char, `${family}, serif`) !== draw(char, `${family}, monospace`));
+  });
+  expect(missing).toEqual([]);
+});
+
 test('ページが読み込める (h1、フォント、Hero の写真)', async ({ page }) => {
   await expect(page.locator('h1')).toHaveCount(1);
 
@@ -42,6 +62,18 @@ test('ヘッダーのリンクが使える (PC は並び、スマホはメニュ
 
   await toggle.click();
   await page.keyboard.press('Escape');
+  await expect(menu).not.toHaveAttribute('open');
+  await expect(page.locator('main')).toHaveJSProperty('inert', false);
+
+  // 少しスクロールしたところで開いても、画面全体を覆う
+  await page.evaluate(() => window.scrollTo({ top: 50, behavior: 'instant' }));
+  await toggle.click();
+  const panel = (await menu.getByRole('navigation').boundingBox())!;
+  expect(panel.y, 'メニューが画面の上からずれている').toBeCloseTo(0, 0);
+  expect(panel.height).toBeGreaterThanOrEqual(await page.evaluate(() => window.innerHeight) - 1);
+
+  // ロゴを押しても閉じる
+  await header.getByRole('link', { name: 'Naji la boule' }).click();
   await expect(menu).not.toHaveAttribute('open');
   await expect(page.locator('main')).toHaveJSProperty('inert', false);
 });

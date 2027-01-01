@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/noto-serif-jp';
+import { Font } from 'astro:assets';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/page.css';
@@ -59,6 +59,7 @@ const jsonLd = buildJsonLd(canonical, ogImage);
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 
+    <Font cssVariable="--font-noto-serif-jp" />
     {
       preload && (
         <link rel="preload" as="image" type={preload.type} imagesrcset={preload.srcSet} imagesizes={preload.sizes} fetchpriority="high" />

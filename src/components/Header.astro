@@ -40,7 +40,8 @@ const items = MENU_LINKS.map((key) => ({ label: t.header.menu[key], href: SITE.m
     sync();
   };
   menu.addEventListener('toggle', () => sync());
-  menu.addEventListener('click', (e) => {
+  // ロゴは開いたメニューの上にも見えているので、ロゴを押したときも閉じる。
+  head.addEventListener('click', (e) => {
     const target = e.target as Element;
     if (target.closest('a')) close();
     // toggle は遅れて届くので、押した時点で先に切り替える。この時点の open は、まだ押す前の値。
@@ -85,7 +86,8 @@ const items = MENU_LINKS.map((key) => ({ label: t.header.menu[key], href: SITE.m
     .menu nav a { font-size: var(--fs-sub); line-height: 60px; border-bottom: 1px solid var(--line-on-sumi); }
     .menu [aria-current] { color: var(--on-sumi-sub); }
     html:has(.menu[open]) { overflow: hidden; }
-    .head:has(.menu[open]) { color: var(--on-photo); }
+    /* 少しスクロールしたところで開いても、画面全体を覆う */
+    .head:has(.menu[open]) { position: fixed; color: var(--on-photo); }
     .head:has(.menu[open]) .logo { position: relative; z-index: 7; }
     .head.fix:has(.menu[open]) { background: var(--sumi); border-color: transparent; }
   }
