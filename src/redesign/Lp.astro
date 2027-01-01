@@ -54,7 +54,7 @@ const facts = [
       <Chapter id="sake" flip title={c.sake.title} body={c.sake.body} main={p.sake[0]} sub={p.sake[1]} />
       <Chapter id="obanzai" class="stone" title={c.obanzai.title} body={c.obanzai.body} main={p.obanzai[0]} sub={p.obanzai[1]} />
 
-      <Chapter id="riz" class="wide" title={c.riz.title} body={c.riz.body} main={p.riz[0]} sub={p.riz[1]} mainSizes="max(100vw, 90vh)" subSizes="(max-width: 900px) 72vw, min(57vw, 685px)" />
+      <Chapter id="riz" flip class="wide" title={c.riz.title} body={c.riz.body} main={p.riz[0]} sub={p.riz[1]} mainSizes="max(100vw, 90vh)" subSizes="(max-width: 900px) 72vw, min(50vw, 600px)" />
 
       <section id="shop" class="side stone">
         <h2>{t.boutique.title.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h2>
