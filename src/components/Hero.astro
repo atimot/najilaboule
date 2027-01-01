@@ -1,33 +1,30 @@
 ---
-/** 冒頭。炎の写真に、縦書きの題名と仏語の一文を重ねる。 */
+/** 冒頭。左に空の膳、右に縦書きの題名。写真に文字は重ねない。 */
 import { images } from '@/assets/images';
 import { getCopy } from '@/i18n';
 import { HERO_SIZES } from '@/lib/photo';
 import Photo from './Photo.astro';
 
-const t = getCopy(Astro.currentLocale);
+const lang = Astro.currentLocale === 'en' ? 'en' : 'ja';
+const t = getCopy(lang);
 ---
 <section id="top" class="hero" data-opening aria-labelledby="hero-title">
-  <Photo src={images.hero.src} alt="" sizes={HERO_SIZES} eager />
+  <Photo src={images.hero.src} alt={images.hero.alt[lang]} sizes={HERO_SIZES} eager />
   <h1 class="v" id="hero-title">{t.hero.title.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
   <p lang="fr">{t.hero.tagline}</p>
 </section>
 
 <style is:global>
-  .hero { position: relative; overflow: hidden; height: clamp(620px, 100vh, max(940px, 50vw)); background: var(--sumi); color: var(--on-photo); }
-  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--shade) / 0.72), rgb(var(--shade) / 0) 38%), linear-gradient(to bottom, rgb(var(--shade) / 0.74), rgb(var(--shade) / 0) 28%), linear-gradient(to right, rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 56%); }
-  .hero h1 { position: absolute; z-index: 1; left: var(--title-in-hero); top: 50%; translate: 0 -54%; font-size: clamp(44px, min(5vw, 8vh), 76px); line-height: 1.75; letter-spacing: 0.16em; }
-  .hero p { position: absolute; z-index: 1; left: var(--g); bottom: 44px; letter-spacing: 0.04em; }
-  @media (prefers-reduced-motion: no-preference) { .hero img { animation: settle 5s var(--ease); } }
-  @keyframes settle { from { scale: 1.05; } }
+  .hero { display: grid; grid-template: 1fr auto / var(--w-tray) minmax(0, 1fr) auto; column-gap: var(--col-gap); padding-right: var(--g); }
+  .hero img { grid-area: 1 / 1 / 3; width: 100%; aspect-ratio: var(--ratio-tall); object-fit: cover; }
+  .hero h1 { grid-area: 1 / 3 / 3; align-self: center; margin-right: -0.375em; font-size: clamp(44px, min(5vw, 8vh), 76px); line-height: 1.75; letter-spacing: 0.16em; }
+  .hero p { grid-area: 2 / 2; margin-bottom: 44px; letter-spacing: 0.04em; white-space: nowrap; }
 
-  @media (max-width: 1100px) { .hero img { object-position: 38% 50%; } }
-  @media (max-width: 900px) { .hero h1 { top: var(--title-top); translate: none; } }
-  @media (max-width: 600px) {
-    .hero { height: clamp(620px, 92vh, 760px); }
-    /* 炎を題名の右下に見せるため、写真を下に寄せて小さく置く */
-    .hero img { top: auto; height: 66%; object-position: 34% 50%; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
-    .hero p { bottom: 32px; }
+  /* スマホは、題名のあとに写真を横幅いっぱいに置く */
+  @media (max-width: 900px) {
+    .hero { grid-template: auto auto / minmax(0, 1fr) auto; row-gap: var(--sp-6); padding: var(--head) var(--g) 0; }
+    .hero h1 { grid-area: 1 / 2; margin-top: var(--sp-4); }
+    .hero p { grid-area: 1 / 1; align-self: end; margin-bottom: 0; white-space: normal; }
+    .hero img { grid-area: 2 / 1 / 3 / 3; width: calc(100% + 2 * var(--g)); max-width: none; margin-inline: calc(-1 * var(--g)); }
   }
 </style>

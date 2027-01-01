@@ -1,5 +1,5 @@
 ---
-/** 献立の1章。大きな縦長の写真、縦書きの題名、文章と小さな写真を並べる。コーポレートサイトのトップの「お米の販売」と同じ組み方。 */
+/** 献立の1章。写真1枚、縦書きの題名、文章。大きさと置き方は、写真の役割に合わせて章ごとに変える。 */
 import { images } from '@/assets/images';
 import { getCopy, type ChapterKey } from '@/i18n';
 import { coverSizes } from '@/lib/photo';
@@ -8,50 +8,63 @@ import Photo from './Photo.astro';
 interface Props {
   /** 章のキー = セクションの id (#concept など) */
   id: ChapterKey;
-  /** 大きな写真を右に置く */
-  flip?: boolean;
-  class?: string;
 }
-const { id, flip = false, class: className } = Astro.props;
+const { id } = Astro.props;
 const lang = Astro.currentLocale === 'en' ? 'en' : 'ja';
 const { title, body } = getCopy(lang).chapters[id];
-const [main, sub] = images.chapters[id];
-const mainSizes = coverSizes(main.src, 4 / 5, { phone: 100, pc: 44, max: 593 });
-const subSizes = coverSizes(sub.src, 3 / 2, { phone: 72, pc: 34, max: 470 });
+const { src, alt } = images.chapters[id];
+const sizes = {
+  concept: coverSizes(src, 3 / 2, { phone: 100, pc: 56, max: 760 }),
+  // PC は全幅、スマホは 4:5 に切り取るので、元の写真が 16:9 のときの描かれる幅に合わせる
+  sake: '(max-width: 900px) 223vw, 100vw',
+  obanzai: coverSizes(src, 1, { phone: 72, pc: 34, max: 460 }),
+  riz: coverSizes(src, 4 / 5, { phone: 100, pc: 50, max: 880 }),
+}[id];
 ---
-<section id={id} aria-labelledby={`${id}-title`} class:list={['ch', { flip }, className]}>
-  <Photo class="main" src={main.src} alt={main.alt[lang]} sizes={mainSizes} />
+<section id={id} aria-labelledby={`${id}-title`} class="ch">
+  <Photo src={src} alt={alt[lang]} sizes={sizes} />
   <h2 class="v" id={`${id}-title`}>{title}</h2>
   <p>{body}</p>
-  <Photo class="sub" src={sub.src} alt={sub.alt[lang]} sizes={subSizes} />
 </section>
 
 <style is:global>
-  /* 写真の反対側の端（--g）に題名を寄せ、章ごとに左右を入れ替える。文章と小さな写真は、写真と題名の間に置く */
-  .ch { display: grid; grid-template: auto 1fr / var(--w-photo) minmax(0, 1fr) auto; column-gap: var(--col-gap); padding: 0 var(--g) var(--v) var(--pe); }
-  .ch.first, .ch.stone, .ch.stone + .ch { padding-top: var(--v); }
+  .ch { display: grid; column-gap: var(--col-gap); padding: 0 var(--g) var(--v); }
+  .ch img { width: 100%; object-fit: cover; }
+  .ch .v { font-size: var(--fs-title); line-height: var(--lh-heading); letter-spacing: var(--ls-title); margin: 0 calc(-1 * var(--trim)); justify-self: start; }
   .ch p { white-space: pre-line; line-height: var(--lh-read); }
-  .ch .main { grid-area: 1 / 1 / 3; width: 100%; aspect-ratio: var(--ratio-tall); object-fit: cover; }
-  .ch .v { grid-area: 1 / 3 / 3; margin: 0 calc(-1 * var(--trim)); font-size: var(--fs-title); line-height: var(--lh-heading); letter-spacing: var(--ls-title); }
-  /* 小さな写真の上端を、大きな写真と題名に揃え、文章はすぐ下に添える */
-  .ch p { grid-area: 2 / 2; margin-top: var(--sp-5); }
-  .ch .sub { grid-area: 1 / 2; width: 100%; aspect-ratio: var(--ratio-wide); object-fit: cover; }
-  .ch.flip { grid-template-columns: auto minmax(0, 1fr) var(--w-photo); padding-inline: var(--g) var(--pe); }
-  .ch.flip .main { grid-column: 3; }
-  .ch.flip .v { grid-column: 1; }
 
-  /* 写真ごとの、切り取る位置と色の補正 */
-  #sake .main { object-position: 38% 50%; }
-  #sake img { filter: saturate(0.5) brightness(0.94); }
-  #riz .main { object-position: 14% 50%; }
+  /* 2 蓋が上がる：題名は左端、写真は右。文章は写真のすぐ下 */
+  #concept { grid-template: auto auto / auto minmax(0, var(--w-photo-moment)); justify-content: space-between; row-gap: var(--sp-5); padding-top: var(--v); }
+  #concept .v { grid-area: 1 / 1 / 3; }
+  #concept img { grid-area: 1 / 2; aspect-ratio: var(--ratio-wide); }
+  #concept p { grid-area: 2 / 2; }
 
-  /* スマホは、大きな写真の下に、文章と小さな写真、右に縦書きの題名を置く */
+  /* 3 待つ部屋：全幅。題名と文章は写真の下 */
+  #sake { grid-template: auto auto / auto minmax(0, 1fr); row-gap: var(--sp-7); }
+  #sake img { grid-area: 1 / 1 / 2 / 3; width: 100vw; max-width: none; margin-inline: calc(-1 * var(--g)); aspect-ratio: var(--ratio-room); max-height: 100vh; object-position: 50% 40%; }
+  #sake .v { grid-area: 2 / 1; }
+  #sake p { grid-area: 2 / 2; }
+
+  /* 4 選ぶ小鉢：小さな正方形を左に。文章は写真の隣、題名は右端 */
+  #obanzai { grid-template-columns: var(--w-photo-pick) minmax(0, 1fr) auto; }
+  #obanzai img { aspect-ratio: 1; object-position: 62% 100%; }
+  #obanzai .v { grid-area: 1 / 3; }
+  #obanzai p { grid-area: 1 / 2; align-self: end; margin-bottom: calc(-0.5em * (var(--lh-read) - 1)); }
+
+  /* 5 満ちた膳：冒頭の写真と同じ大きさで、左右を反転する */
+  #riz { grid-template-columns: auto minmax(0, 1fr) var(--w-tray); padding-right: 0; }
+  #riz img { grid-area: 1 / 3; aspect-ratio: var(--ratio-tall); object-position: 14% 50%; }
+  #riz .v { grid-area: 1 / 1; }
+  #riz p { grid-area: 1 / 2; align-self: end; margin-bottom: calc(-0.5em * (var(--lh-read) - 1)); }
+
+  /* スマホは、写真の下に、左に文章、右に縦書きの題名を置く。写真の比率と幅だけを変える */
   @media (max-width: 900px) {
-    .ch, .ch.flip { grid-template: auto auto 1fr / minmax(0, 1fr) auto; column-gap: var(--sp-4); padding-inline: var(--g); }
-    .ch .main, .ch.flip .main { grid-area: 1 / 1 / 2 / 3; width: calc(100% + 2 * var(--g)); max-width: none; margin: 0 calc(-1 * var(--g)) var(--sp-7); }
-    .ch .v, .ch.flip .v { grid-area: 2 / 2 / 4; margin: 0 calc(-1 * var(--trim)) 0 0; }
-    .ch p, .ch.flip p { grid-area: 2 / 1; margin-top: calc(-0.5em * (var(--lh-read) - 1)); }
-    .ch .sub, .ch.flip .sub { grid-area: 3 / 1; margin-top: var(--sp-6); }
-    .ch.stone, .ch.stone + .ch { padding-top: 0; }
+    .ch, #concept, #sake, #obanzai, #riz { grid-template: auto auto / minmax(0, 1fr) auto; column-gap: var(--sp-4); row-gap: var(--sp-6); justify-content: stretch; padding-inline: var(--g); }
+    .ch img, #concept img, #sake img, #obanzai img, #riz img { grid-area: 1 / 1 / 2 / 3; }
+    #concept img, #riz img { width: calc(100% + 2 * var(--g)); max-width: none; margin-inline: calc(-1 * var(--g)); }
+    #sake img { aspect-ratio: var(--ratio-tall); }
+    #obanzai img { width: 72%; }
+    .ch .v, #concept .v, #sake .v, #obanzai .v, #riz .v { grid-area: 2 / 2; margin: 0 calc(-1 * var(--trim)) 0 0; }
+    .ch p, #concept p, #sake p, #obanzai p, #riz p { grid-area: 2 / 1; align-self: start; margin-block: calc(-0.5em * (var(--lh-read) - 1)) 0; }
   }
 </style>

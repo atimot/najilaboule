@@ -103,7 +103,7 @@ test('4 章の見出しと写真が描かれる', async ({ page }) => {
     await expect(section.getByRole('heading', { level: 2 }), `${id} の見出しが見えない`).toBeVisible();
 
     // 写真は loading="lazy"。スクロールで表示してから描画を待つ
-    await expect(section.locator('img')).toHaveCount(2);
+    await expect(section.locator('img')).toHaveCount(1);
     for (const photo of await section.locator('img').all()) {
       await photo.scrollIntoViewIfNeeded();
       await expect

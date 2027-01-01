@@ -15,10 +15,10 @@ const css = readdirSync(assetsDir)
   .replace(/\s+/g, '');
 
 const CHAPTERS = [
-  ['concept', '一合、一会。', ['湯気を上げる釜', '釜の中の炊きたてのご飯と杓文字']],
-  ['sake', '待つという、贅沢。', ['カウンターに置かれたグラスの酒', '酒瓶を背にグラスに注がれた酒']],
-  ['obanzai', '寄り添う、駿菜。', ['木枠の箱に小鉢で並ぶおばんざい', 'ローストビーフや旬菜を小鉢で仕立てたおばんざい']],
-  ['riz', 'そして、一膳。', ['お膳に揃えた炊きたてのご飯と汁、梅干し', '湯気の立つご飯に汁を注ぐ']],
+  ['concept', '一合、一会。', '湯気を上げる釜'],
+  ['sake', '待つという、贅沢。', 'カウンターに置かれたグラスの酒'],
+  ['obanzai', '寄り添う、駿菜。', 'ローストビーフや旬菜を小鉢で仕立てたおばんざい'],
+  ['riz', 'そして、一膳。', 'お膳に揃えた炊きたてのご飯と汁、梅干し'],
 ];
 const scripts = (html.match(/<script\b[^>]*>[\s\S]*?<\/script>/g) ?? []).filter((tag) => !/application\/ld\+json/.test(tag));
 const asset = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -49,8 +49,8 @@ const checks = [
   ['Hero 画像の preload (avif) が <picture> と同じ srcset と sizes', (() => { const tag = (html.match(/<link[^>]*rel="preload"[^>]*>/g) ?? []).find((t) => /as="image"/.test(t)); const source = section('top').match(/<source[^>]*type="image\/avif"[^>]*>/)?.[0]; const attr = (t, name) => t?.match(new RegExp(`\\s${name}="([^"]+)"`))?.[1]; return !!tag && /fetchpriority="high"/.test(tag) && !!attr(tag, 'imagesrcset') && attr(tag, 'imagesrcset') === attr(source, 'srcset') && attr(tag, 'imagesizes') === attr(source, 'sizes'); })()],
   ['章のセクション ×4 (#concept #sake #obanzai #riz) が aria-labelledby つき', CHAPTERS.every(([id]) => new RegExp(`<section[^>]*id="${id}"[^>]*aria-labelledby="${id}-title"`).test(section(id)))],
   ['章の h2 ×4', CHAPTERS.every(([id, title]) => new RegExp(`<h2[^>]*id="${id}-title"[^>]*>\\s*${title}\\s*</h2>`).test(section(id)))],
-  ['章の写真は 2 枚ずつ (alt が 1 回ずつ)', CHAPTERS.every(([id, , alts]) => (section(id).match(/<img\b/g) ?? []).length === 2 && alts.every((alt) => count(new RegExp(`alt="${alt}"`, 'g')) === 1))],
-  ['弐・四は写真が右 (flip)', CHAPTERS.every(([id], i) => /<section[^>]*class="[^"]*\bflip\b/.test(section(id)) === (i % 2 === 1))],
+  ['章の写真は 1 枚ずつ (alt が 1 回ずつ)', CHAPTERS.every(([id, , alt]) => (section(id).match(/<img\b/g) ?? []).length === 1 && count(new RegExp(`alt="${alt}"`, 'g')) === 1)],
+  ['冒頭とオンラインショップにも写真が 1 枚ずつ', ['top', 'shop'].every((id) => (section(id).match(/<img\b[^>]*alt="[^"]+"/g) ?? []).length === 1)],
   ['#shop のボタンはオンラインショップへの外部リンク', /<a class="btn" href="https:\/\/shop\.najilaboule\.com\/"/.test(section('shop'))],
   ['#access に店名、場所、営業時間、定休日、電話', ['店名', '場所', '営業時間', '定休日', '電話'].every((label) => section('access').includes(`<dt>${label}</dt>`))],
   ['地図 iframe に title と lazy', (() => { const m = html.match(/<iframe[^>]*>/); return !!m && /title="店舗の地図[^"]*"/.test(m[0]) && /loading="lazy"/.test(m[0]); })()],

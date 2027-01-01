@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 /** 冒頭の写真の、画面の中での幅（img の sizes）。preload と <Picture> で同じ値を使う。 */
-export const HERO_SIZES = 'max(100vw, 178vh)';
+export const HERO_SIZES = '(max-width: 900px) 100vw, min(50vw, 880px)';
 
 /**
  * 枠を覆うように切り取る写真の sizes。枠より横長の写真は、枠の幅より大きく描かれるので、その分を掛ける。

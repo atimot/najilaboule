@@ -1,20 +1,28 @@
 ---
 /** オンラインショップへの案内。 */
 import { SITE } from '@/config';
+import { images } from '@/assets/images';
 import { getCopy } from '@/i18n';
+import Photo from './Photo.astro';
 
-const t = getCopy(Astro.currentLocale);
+const lang = Astro.currentLocale === 'en' ? 'en' : 'ja';
+const t = getCopy(lang);
 ---
-<section id="shop" class="side stone" aria-labelledby="shop-title">
+<section id="shop" class="side" aria-labelledby="shop-title">
   <h2 id="shop-title">{t.boutique.title.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h2>
   <div>
+    <Photo src={images.shop.src} alt={images.shop.alt[lang]} sizes="(max-width: 900px) 100vw, min(50vw, 680px)" />
     <p>{t.boutique.body}</p>
     <a class="btn" href={SITE.riceShopUrl} target="_blank" rel="noopener noreferrer">{t.boutique.cta}<span class="vh">（{t.common.externalLinkNote}）</span></a>
   </div>
 </section>
 
 <style is:global>
+  /* 紙の色の地で撮った写真を、縁が見えないように地へ溶け込ませる */
+  #shop img { width: var(--w-photo-grain); aspect-ratio: var(--ratio-wide); object-fit: cover; margin-bottom: var(--sp-5); -webkit-mask-image: var(--fade-x), var(--fade-y); mask-image: var(--fade-x), var(--fade-y); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  #shop { align-items: start; }
   #shop p { white-space: pre-line; margin-bottom: var(--sp-6); }
   #shop .btn { background: var(--ink); color: var(--paper); }
   #shop .btn:hover { background: var(--ink-hover); }
+  @media (max-width: 900px) { #shop img { width: calc(100% + 2 * var(--g)); max-width: none; margin-inline: calc(-1 * var(--g)); } }
 </style>

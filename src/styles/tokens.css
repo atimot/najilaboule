@@ -141,6 +141,14 @@
     --measure-side: 35em; /* 横に写真があるところ */
     /* 押せるものの高さの下限 */
     --tap: 44px;
+    /* LP だけの値。--w-tray は冒頭と「そして、一膳。」の膳の写真の幅。4:5 なので、幅を画面の高さの 8 割までにすると 1 画面に収まる */
+    --w-tray: min(50vw, max(440px, 80vh), 880px);
+    --w-photo-moment: calc(56 * var(--u)); /* 蓋が上がる */
+    --w-photo-pick: calc(33 * var(--u));   /* 選ぶ小鉢 */
+    --w-photo-grain: min(100%, calc(50 * var(--u))); /* 生の米 */
+    --ratio-room: 16/9;                    /* 待つ部屋 */
+    --fade-x: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    --fade-y: linear-gradient(transparent, #000 12%, #000 88%, transparent);
     /* 写真の比率。全幅の写真は、画面の高さに合わせる */
     --ratio-wide: 3/2; /* 場面を見せる写真 */
     --ratio-tall: 4/5; /* お米を大きく見せる写真 */

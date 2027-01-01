@@ -20,8 +20,7 @@ const heroPreload = { srcSet: heroAvif.srcSet.attribute, sizes: HERO_SIZES, type
   <Header />
   <main id="main" tabindex="-1">
     <Hero />
-    {/* 壱・参は大きな写真が左、弐・四は右。参だけ石の色の地にする */}
-    {CHAPTER_KEYS.map((id, i) => <Chapter id={id} flip={i % 2 === 1} class={id === 'concept' ? 'first' : id === 'obanzai' ? 'stone' : undefined} />)}
+    {CHAPTER_KEYS.map((id) => <Chapter id={id} />)}
     <Shop />
     <Access />
   </main>
